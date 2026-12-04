@@ -1,6 +1,6 @@
 # eda-benchmarks
 
-EDA／IC 實體設計（擺放、繞線）公開測資的總索引。已經放好的測資各自在獨立的 repo，列在下面；之後新增的資料集直接放進這個 repo 的子資料夾，不再另開 repo。
+EDA／IC 實體設計（擺放、繞線）公開測資的總索引。較早放好的測資各自在獨立的 repo；之後新增的資料集直接放在這個 repo 的子資料夾，兩種都列在下面。
 
 所有測資都是從官方或原作者公開的位置下載，內容沒有修改，各 repo 都附有 `SHA256SUMS` 可以核對。
 
@@ -12,10 +12,27 @@ EDA／IC 實體設計（擺放、繞線）公開測資的總索引。已經放�
 | ISPD 2015 比賽 | Blockage-Aware Detailed Routing-Driven Placement（Mentor Graphics）：延續 2014，加入 fence region、擺放阻擋區與固定 macro | [ISPD2015_benchmarks](https://github.com/chihyu-wang-tsmc/ISPD2015_benchmarks) | 一般 git，大檔切成 49 MiB 分割檔 | 約 221 MB |
 | ISPD 2024 比賽 | GPU/ML-Enhanced Large Scale Global Routing（NVIDIA） | [part1](https://github.com/chihyu-wang-tsmc/ISPD2024_benchmarks-lfs-part1)、[part2](https://github.com/chihyu-wang-tsmc/ISPD2024_benchmarks-lfs-part2)、[part3](https://github.com/chihyu-wang-tsmc/ISPD2024_benchmarks-lfs-part3) | Git LFS，整包 tar.zst 切成 26 份 | 約 2.57 GB（解壓後約 46 GB） |
 | ISPD 2025 比賽 | Performance-Driven Large Scale Global Routing（NVIDIA） | [part1](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part1)、[part2](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part2)、[part3](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part3)、[part4](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part4) | Git LFS，整包 zip 切成 33 份 | 約 3.27 GB |
-| VeoPlace 論文 | Macro placement：ISPD 2005 adaptec1–4、ICCAD 2004 ibm01–04（ChiPFormer 測資包）、ICCAD 2015 superblue 8 個設計（DREAMPlace） | [VeoPlace_benchmarks](https://github.com/chihyu-wang-tsmc/VeoPlace_benchmarks) | 一般 git，大檔切成 49 MiB 分割檔 | 約 673 MB |
-| MacroPlacement（TILOS） | Macro placement：ariane133／136、BlackParrot bp_quad、MemPool，含 NanGate45、ASAP7、SKY130HD 流程 | 見下方「MacroPlacement 的拆法」 | 一般 git | — |
+| VeoPlace 論文 | Macro placement：ChiPFormer 測資包（ISPD 2005 adaptec1–4、bigblue1–4，ICCAD 2004 ibm01–06，Bookshelf 格式）、ICCAD 2015 superblue 8 個設計（DREAMPlace） | [VeoPlace_benchmarks](https://github.com/chihyu-wang-tsmc/VeoPlace_benchmarks) | 一般 git，大檔切成 49 MiB 分割檔 | 約 673 MB |
+| MacroPlacement（TILOS） | Macro placement：ariane133／136、BlackParrot bp_quad、MemPool，含 NanGate45、ASAP7、SKY130HD 流程；`no-datasets` 分支還有 Circuit Training 格式的 ICCAD 2004 ibm01–18（缺 ibm05）和 CT-Ariane 的 X2／X4 放大版 | 見下方「MacroPlacement 的拆法」 | 一般 git | — |
 
 還原指令寫在各 repo 的 README。用 Git LFS 的 repo 要先安裝 Git LFS 並執行一次 `git lfs install`，否則 clone 下來只會是指標檔。
+
+## 這個 repo 裡的資料集
+
+| 子資料夾 | 內容 | 用到的研究 | 下載大小 |
+|---|---|---|---|
+| [`ISPD2018/`](ISPD2018) | ISPD 2018 Initial Detailed Routing Contest：test1–10 和 3 個 sample | offline RL（CQL）選 detailed routing cost weight（訓練） | 約 122 MB |
+| [`ISPD2019/`](ISPD2019) | ISPD 2019 Initial Detailed Routing Contest：test1–10 和 4 個 sample | 同上（測試） | 約 407 MB |
+| [`ICCAD2004_IBM/`](ICCAD2004_IBM) | ICCAD 2004 IBM-MSwPins 官方原始版 ibm01–18，LEF/DEF 和 Bookshelf 各一包 | ChipDiffusion | 約 104 MB |
+| [`ISPD2005_MMS/`](ISPD2005_MMS) | MMS 混合尺寸擺放測資（DREAMPlace 修改版，macro 可移動）16 個設計 | MacroDiff+ | 約 346 MB |
+| [`ChiPBench/`](ChiPBench) | ChiPBench NeurIPS 2025 版 20 個設計（NanGate45，DEF／LEF／LIB／netlist／SDC），BSD-3-Clause | ChiPBench、EGGPlacer | 約 164 MB（原始 2.68 GB） |
+
+每個子資料夾都有自己的 README，寫了來源、下載日期、內容、還原指令和沒有收錄的檔案。
+
+## 還缺的測資
+
+- **ICCAD 2019 global routing contest**（GR-Evolve 用到）：官方下載連結已經失效（404）。比賽測資包含 ISPD 2018 和 ISPD 2019 的測資，這兩套已經在上面。
+- 沒有公開檔案、無法補齊：Kahng 等人 ISPD 2026 agentic 論文 partitioning 用的 hypergraph 檔、Kahng v3 用的 GF12 製程平台（本來就不公開）、ChipDiffusion／EGGPlacer 的合成訓練資料（用程式產生，沒有提供下載）。
 
 ## MacroPlacement 的拆法
 
@@ -70,4 +87,4 @@ eda-benchmarks/
 
 - [OpenROAD-flow-scripts](https://github.com/chihyu-wang-tsmc/OpenROAD-flow-scripts)（fork）：OpenROAD 的 RTL-to-GDS 流程腳本，內含多個開源設計與平台設定。
 
-最後更新：2026-12-04
+最後更新：2026-12-05
