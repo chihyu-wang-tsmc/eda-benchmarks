@@ -1,0 +1,73 @@
+# eda-benchmarks
+
+EDA／IC 實體設計（擺放、繞線）公開測資的總索引。已經放好的測資各自在獨立的 repo，列在下面；之後新增的資料集直接放進這個 repo 的子資料夾，不再另開 repo。
+
+所有測資都是從官方或原作者公開的位置下載，內容沒有修改，各 repo 都附有 `SHA256SUMS` 可以核對。
+
+## 測資一覽
+
+| 測資 | 內容 | Repo | 存放方式 | 下載大小 |
+|---|---|---|---|---|
+| ISPD 2014 比賽 | Detailed Routing-Driven Placement（Mentor Graphics）：擺放結果交給商用詳細繞線器實際繞線評分 | [ISPD2014_benchmarks](https://github.com/chihyu-wang-tsmc/ISPD2014_benchmarks) | 一般 git，大檔切成 49 MiB 分割檔 | 約 139 MB |
+| ISPD 2015 比賽 | Blockage-Aware Detailed Routing-Driven Placement（Mentor Graphics）：延續 2014，加入 fence region、擺放阻擋區與固定 macro | [ISPD2015_benchmarks](https://github.com/chihyu-wang-tsmc/ISPD2015_benchmarks) | 一般 git，大檔切成 49 MiB 分割檔 | 約 221 MB |
+| ISPD 2024 比賽 | GPU/ML-Enhanced Large Scale Global Routing（NVIDIA） | [part1](https://github.com/chihyu-wang-tsmc/ISPD2024_benchmarks-lfs-part1)、[part2](https://github.com/chihyu-wang-tsmc/ISPD2024_benchmarks-lfs-part2)、[part3](https://github.com/chihyu-wang-tsmc/ISPD2024_benchmarks-lfs-part3) | Git LFS，整包 tar.zst 切成 26 份 | 約 2.57 GB（解壓後約 46 GB） |
+| ISPD 2025 比賽 | Performance-Driven Large Scale Global Routing（NVIDIA） | [part1](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part1)、[part2](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part2)、[part3](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part3)、[part4](https://github.com/chihyu-wang-tsmc/ISPD2025_benchmarks-lfs-part4) | Git LFS，整包 zip 切成 33 份 | 約 3.27 GB |
+| VeoPlace 論文 | Macro placement：ISPD 2005 adaptec1–4、ICCAD 2004 ibm01–04（ChiPFormer 測資包）、ICCAD 2015 superblue 8 個設計（DREAMPlace） | [VeoPlace_benchmarks](https://github.com/chihyu-wang-tsmc/VeoPlace_benchmarks) | 一般 git，大檔切成 49 MiB 分割檔 | 約 673 MB |
+| MacroPlacement（TILOS） | Macro placement：ariane133／136、BlackParrot bp_quad、MemPool，含 NanGate45、ASAP7、SKY130HD 流程 | 見下方「MacroPlacement 的拆法」 | 一般 git | — |
+
+還原指令寫在各 repo 的 README。用 Git LFS 的 repo 要先安裝 Git LFS 並執行一次 `git lfs install`，否則 clone 下來只會是指標檔。
+
+## MacroPlacement 的拆法
+
+上游 [TILOS-AI-Institute/MacroPlacement](https://github.com/TILOS-AI-Institute/MacroPlacement) 整個 repo 很大，所以 fork 的 [`no-datasets` 分支](https://github.com/chihyu-wang-tsmc/MacroPlacement/tree/no-datasets)只留程式與評估工具，測資和 enablement 拆到 5 個 repo：
+
+| Repo | 內容 |
+|---|---|
+| [Ariane](https://github.com/chihyu-wang-tsmc/Ariane) | ariane133、ariane136 的 RTL，以及 NanGate45、ASAP7、SKY130HD 流程 |
+| [BlackParrot](https://github.com/chihyu-wang-tsmc/BlackParrot) | bp_quad 的 RTL，以及 NanGate45、ASAP7 流程 |
+| [MemPool](https://github.com/chihyu-wang-tsmc/MemPool) | mempool 的 RTL，以及 mempool_tile、mempool_group 流程 |
+| [CT-Ariane](https://github.com/chihyu-wang-tsmc/CT-Ariane) | FormatTranslators（LEF/DEF 與 Circuit Training protobuf 互轉）和 Plc_client 用的 Ariane 測試資料 |
+| [Enablements_FlowUtils](https://github.com/chihyu-wang-tsmc/Enablements_FlowUtils) | NanGate45、ASAP7、SKY130HD 的 LEF／LIB／QRC，以及 `Flows/util`、`Flows/scripts`、`Flows/figures` |
+
+5 個 repo 的檔案都放在 `MacroPlacement/` 底下，路徑和上游相同。把它們疊回 `no-datasets` 分支，就能組回含全部測資的 MacroPlacement：
+
+```bash
+git clone --depth 1 --single-branch -b no-datasets https://github.com/chihyu-wang-tsmc/MacroPlacement.git
+for r in Ariane BlackParrot MemPool CT-Ariane Enablements_FlowUtils; do
+  git clone --depth 1 https://github.com/chihyu-wang-tsmc/$r.git
+  cp -r $r/MacroPlacement/. MacroPlacement/
+done
+```
+
+拆分的對照表在 `no-datasets` 分支的 `SUBSET.md`。
+
+## Git LFS 用量
+
+ISPD 2024 和 2025 用 Git LFS 存放，共約 5.44 GiB（2024：2.39 GiB、2025：3.04 GiB）。GitHub Free 帳號的 Git LFS 免費額度是 10 GiB 儲存與每月 10 GiB 下載流量。
+
+- 任何人下載這些公開 repo 的 LFS 檔案，流量都算在這個帳號。完整下載一次兩屆約用掉 5.4 GiB，所以每個月只夠完整下載一次。
+- 流量用完後（預算設 0 元時），當月的 LFS 下載會被擋住，下個月才恢復。
+- 儲存空間還剩約 4.5 GiB 可以給之後用 LFS 的資料集。用量可在 GitHub 帳號設定的帳單（Billing）頁面查看。
+
+## 新增資料集的規則
+
+1. 每個資料集一個子資料夾，名稱用「來源＋年份＋題目」，例如 `ICCAD2023_ProblemB/`。
+2. 子資料夾內放：原始檔（不修改）、`SHA256SUMS`、`README.md`（來源網址、下載日期、內容表、還原指令、沒有收錄的檔案）。
+3. 單檔超過 49 MiB 就切成 49 MiB 的分割檔（`檔名.part00`、`.part01`……），用一般 git 存放。GitHub 單檔上限是 100 MiB，超過 50 MiB 會出現警告。
+4. 單次 push 不超過 2 GB；整個 repo 盡量維持在 5 GB 以內。超過約 1 GB 的資料集改用 Git LFS（先確認上面的額度）或另開 repo。
+5. 有授權限制（例如只限學術使用）的檔案、第三方程式和他人的文件不收錄，只在 README 註明到哪裡下載。
+
+```
+eda-benchmarks/
+├── README.md              ← 這份總索引
+└── <資料集名稱>/           ← 例如 ICCAD2023_ProblemB/
+    ├── README.md
+    ├── SHA256SUMS
+    └── 原始檔或 .partNN 分割檔
+```
+
+## 相關
+
+- [OpenROAD-flow-scripts](https://github.com/chihyu-wang-tsmc/OpenROAD-flow-scripts)（fork）：OpenROAD 的 RTL-to-GDS 流程腳本，內含多個開源設計與平台設定。
+
+最後更新：2026-12-04
