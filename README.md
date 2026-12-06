@@ -30,10 +30,11 @@ EDA／IC 實體設計（擺放、繞線）公開測資的總索引。較早放�
 
 每個子資料夾都有自己的 README，寫了來源、下載日期、內容、還原指令和沒有收錄的檔案。
 
-上面前 5 套也另外拆成兩個較小的 repo，內容完全相同，方便只下載一半，或給有大小限制的鏡像工具使用：
+這 6 套也另外拆成三個較小的 repo，內容完全相同，方便只下載一半，或給有大小限制的鏡像工具使用：
 
 - [eda-benchmarks-part1](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part1)（繞線，約 528 MB）：`ISPD2018/`、`ISPD2019/`
 - [eda-benchmarks-part2](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part2)（擺放，約 614 MB）：`ICCAD2004_IBM/`、`ISPD2005_MMS/`、`ChiPBench/`
+- [eda-benchmarks-part3](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part3)（約 53 MB）：`PDAgent-Bench/`
 
 ## 還缺的測資
 
