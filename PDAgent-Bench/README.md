@@ -57,4 +57,10 @@ for t in PlaceReasoner-Bench/*.tar.gz; do tar -xzf "$t" -C PlaceReasoner-Bench; 
 
 ## 和其他測資的關係
 
-PlaceReasoner-Bench 的 8 個設計名稱和 [ChiPBench](../ChiPBench) 20 個設計中的 8 個相同（ariane133、ariane81、bp_be、bp_fe、ethernet、swerv_wrapper、VeriGPU、vga_lcd），但這裡的 floorplan 是 PlaceReasoner-Bench 自己做的：60% 利用率、1:1 和 2:1 兩種長寬比，並附 macro cluster 檔。
+PlaceReasoner-Bench 的 8 個設計名稱和 [ChiPBench](https://github.com/chihyu-wang-tsmc/eda-benchmarks/tree/main/ChiPBench) 20 個設計中的 8 個相同（ariane133、ariane81、bp_be、bp_fe、ethernet、swerv_wrapper、VeriGPU、vga_lcd），但這裡的 floorplan 是 PlaceReasoner-Bench 自己做的：60% 利用率、1:1 和 2:1 兩種長寬比，並附 macro cluster 檔。
+
+[OpenLayout](https://github.com/chihyu-wang-tsmc/OpenLayout)（PDAgent-Bench 作者的 OpenROAD 多 agent 實體設計流程，已 fork 到這個帳號）用的測資是 Hugging Face [fenggev566/PlaceReasoner-Bench](https://huggingface.co/datasets/fenggev566/PlaceReasoner-Bench)（revision `10492f7`）。它的 108 個設計檔和這裡 `PlaceReasoner-Bench/` 壓縮檔裡的逐位元相同，只有 `README.md` 是較新的版本。要跑 OpenLayout 時，把這 8 個壓縮檔解到 OpenLayout 的 `Benchmark/PlaceReasoner-Bench/` 就可以：
+
+```bash
+for t in PDAgent-Bench/PlaceReasoner-Bench/*.tar.gz; do tar -xzf "$t" -C OpenLayout/Benchmark/PlaceReasoner-Bench; done
+```

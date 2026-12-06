@@ -93,5 +93,6 @@ eda-benchmarks/
 ## 相關
 
 - [OpenROAD-flow-scripts](https://github.com/chihyu-wang-tsmc/OpenROAD-flow-scripts)（fork）：OpenROAD 的 RTL-to-GDS 流程腳本，內含多個開源設計與平台設定。
+- [OpenLayout](https://github.com/chihyu-wang-tsmc/OpenLayout)（fork，GPL-3.0）：PDAgent-Bench 作者的 OpenROAD 多 agent 實體設計流程。它用的 PlaceReasoner-Bench 測資就是 `PDAgent-Bench/PlaceReasoner-Bench/`，使用方式寫在 [`PDAgent-Bench/README.md`](PDAgent-Bench/README.md)。
 
 最後更新：2026-12-06
