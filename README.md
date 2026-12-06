@@ -26,10 +26,11 @@ EDA／IC 實體設計（擺放、繞線）公開測資的總索引。較早放�
 | [`ICCAD2004_IBM/`](ICCAD2004_IBM) | ICCAD 2004 IBM-MSwPins 官方原始版 ibm01–18，LEF/DEF 和 Bookshelf 各一包 | ChipDiffusion | 約 104 MB |
 | [`ISPD2005_MMS/`](ISPD2005_MMS) | MMS 混合尺寸擺放測資（DREAMPlace 修改版，macro 可移動）16 個設計 | MacroDiff+ | 約 346 MB |
 | [`ChiPBench/`](ChiPBench) | ChiPBench NeurIPS 2025 版 20 個設計（NanGate45，DEF／LEF／LIB／netlist／SDC），BSD-3-Clause | ChiPBench、EGGPlacer | 約 164 MB（原始 2.68 GB） |
+| [`PDAgent-Bench/`](PDAgent-Bench) | PDAgent-Bench 開源版：133 題實體設計問答，加上 PlaceReasoner-Bench 16 個全流程 macro placement 任務 | PDAgent-Bench 論文（arXiv 2606.17253） | 約 53 MB |
 
 每個子資料夾都有自己的 README，寫了來源、下載日期、內容、還原指令和沒有收錄的檔案。
 
-這 5 套也另外拆成兩個較小的 repo，內容完全相同，方便只下載一半，或給有大小限制的鏡像工具使用：
+上面前 5 套也另外拆成兩個較小的 repo，內容完全相同，方便只下載一半，或給有大小限制的鏡像工具使用：
 
 - [eda-benchmarks-part1](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part1)（繞線，約 528 MB）：`ISPD2018/`、`ISPD2019/`
 - [eda-benchmarks-part2](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part2)（擺放，約 614 MB）：`ICCAD2004_IBM/`、`ISPD2005_MMS/`、`ChiPBench/`
@@ -92,4 +93,4 @@ eda-benchmarks/
 
 - [OpenROAD-flow-scripts](https://github.com/chihyu-wang-tsmc/OpenROAD-flow-scripts)（fork）：OpenROAD 的 RTL-to-GDS 流程腳本，內含多個開源設計與平台設定。
 
-最後更新：2026-12-05
+最後更新：2026-12-06
