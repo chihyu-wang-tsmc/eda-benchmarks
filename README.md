@@ -28,15 +28,18 @@ EDA／IC 實體設計（擺放、繞線）公開測資的總索引。較早放�
 | [`ChiPBench/`](ChiPBench) | ChiPBench NeurIPS 2025 版 20 個設計（NanGate45，DEF／LEF／LIB／netlist／SDC），BSD-3-Clause | ChiPBench、EGGPlacer | 約 164 MB（原始 2.68 GB） |
 | [`PDAgent-Bench/`](PDAgent-Bench) | PDAgent-Bench 開源版：133 題實體設計問答，加上 PlaceReasoner-Bench 16 個全流程 macro placement 任務 | PDAgent-Bench 論文（arXiv 2606.17253） | 約 53 MB |
 | [`ISPD2010_CNS/`](ISPD2010_CNS) | ISPD 2010 High Performance Clock Network Synthesis Contest（CTS）：8 個官方測資（981–2,249 個 clock sink）和 11 個 Intel 衍生的額外測資 | Contango 2.0（ICCAD 2010） | 約 3 MB |
+| [`CircuitNet3/`](CircuitNet3) | CircuitNet 3.0（ICLR 2026）：RTL、DC 合成的 netlist，以及每個 cell 的時序特徵（slew、delay、AT、slack）和總功耗標籤；2,004 個原始設計加 8,301 個擴增變體，沒有 layout，Apache-2.0 | CircuitNet 3.0 論文（RTL／netlist 階段的時序、功耗預測） | 約 1.03 GB（解壓後約 14.5 GB） |
 
 每個子資料夾都有自己的 README，寫了來源、下載日期、內容、還原指令和沒有收錄的檔案。
 
-這 7 套也另外拆成四個較小的 repo，內容完全相同，方便只下載需要的部分，或給有大小限制的鏡像工具使用：
+這 8 套也另外拆成六個較小的 repo，內容完全相同，方便只下載需要的部分，或給有大小限制的鏡像工具使用。CircuitNet 3.0 的分割檔分在 part5、part6 兩個 repo，兩個都要下載才能組回：
 
 - [eda-benchmarks-part1](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part1)（繞線，約 528 MB）：`ISPD2018/`、`ISPD2019/`
 - [eda-benchmarks-part2](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part2)（擺放，約 614 MB）：`ICCAD2004_IBM/`、`ISPD2005_MMS/`、`ChiPBench/`
 - [eda-benchmarks-part3](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part3)（約 53 MB）：`PDAgent-Bench/`
 - [eda-benchmarks-part4](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part4)（CTS，約 3 MB）：`ISPD2010_CNS/`
+- [eda-benchmarks-part5](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part5)（時序／功耗預測，約 514 MB）：`CircuitNet3/` 的 `part00`–`part09` 和說明檔
+- [eda-benchmarks-part6](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part6)（時序／功耗預測，約 519 MB）：`CircuitNet3/` 的 `part10`–`part20` 和說明檔
 
 ## 還缺的測資
 
