@@ -27,10 +27,11 @@ EDA／IC 實體設計（擺放、繞線）公開測資的總索引。較早放�
 | [`ISPD2005_MMS/`](ISPD2005_MMS) | MMS 混合尺寸擺放測資（DREAMPlace 修改版，macro 可移動）16 個設計 | MacroDiff+ | 約 346 MB |
 | [`ChiPBench/`](ChiPBench) | ChiPBench NeurIPS 2025 版 20 個設計（NanGate45，DEF／LEF／LIB／netlist／SDC），BSD-3-Clause | ChiPBench、EGGPlacer | 約 164 MB（原始 2.68 GB） |
 | [`PDAgent-Bench/`](PDAgent-Bench) | PDAgent-Bench 開源版：133 題實體設計問答，加上 PlaceReasoner-Bench 16 個全流程 macro placement 任務 | PDAgent-Bench 論文（arXiv 2606.17253） | 約 53 MB |
+| [`ISPD2010_CNS/`](ISPD2010_CNS) | ISPD 2010 High Performance Clock Network Synthesis Contest（CTS）：8 個官方測資（981–2,249 個 clock sink）和 11 個 Intel 衍生的額外測資 | Contango 2.0（ICCAD 2010） | 約 3 MB |
 
 每個子資料夾都有自己的 README，寫了來源、下載日期、內容、還原指令和沒有收錄的檔案。
 
-這 6 套也另外拆成三個較小的 repo，內容完全相同，方便只下載需要的部分，或給有大小限制的鏡像工具使用：
+前 6 套也另外拆成三個較小的 repo，內容完全相同，方便只下載需要的部分，或給有大小限制的鏡像工具使用（`ISPD2010_CNS/` 目前只在這個 repo）：
 
 - [eda-benchmarks-part1](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part1)（繞線，約 528 MB）：`ISPD2018/`、`ISPD2019/`
 - [eda-benchmarks-part2](https://github.com/chihyu-wang-tsmc/eda-benchmarks-part2)（擺放，約 614 MB）：`ICCAD2004_IBM/`、`ISPD2005_MMS/`、`ChiPBench/`
@@ -95,4 +96,4 @@ eda-benchmarks/
 - [OpenROAD-flow-scripts](https://github.com/chihyu-wang-tsmc/OpenROAD-flow-scripts)（fork）：OpenROAD 的 RTL-to-GDS 流程腳本，內含多個開源設計與平台設定。
 - [OpenLayout](https://github.com/chihyu-wang-tsmc/OpenLayout)（fork，GPL-3.0）：PDAgent-Bench 作者的 OpenROAD 多 agent 實體設計流程。它用的 PlaceReasoner-Bench 測資就是 `PDAgent-Bench/PlaceReasoner-Bench/`，使用方式寫在 [`PDAgent-Bench/README.md`](PDAgent-Bench/README.md)。
 
-最後更新：2026-12-06
+最後更新：2026-12-07
